@@ -1,25 +1,35 @@
-import logo from './logo.svg';
-import './App.css';
+import Cart from "./component/Cart"
+import Product from "./component/Product"
+import {useState} from "react"
+import Dynamic from "./Dynamic"
+import "./index.css"
+// import ChildA from "./component/ChildA"
+import ChildB from "./component/ChildB"
 
-function App() {
+
+const App = ()=>{
+
+  const [cart,setCart] = useState([])
+
+  const addItems = (product)=>{
+    setCart([...cart,product])
+
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+
+    <div>
+      <h1 className = "bg-red-400 text-white text-center p-5">Lifting up state</h1>
+
+      <Product newProducts = {addItems} />
+      <Cart newCart = {cart}/>
+
+      <Dynamic/>
+
+      {/* <ChildA/> */}
+      <ChildB/>
     </div>
-  );
+  )
 }
 
-export default App;
+export default App
